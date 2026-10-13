@@ -1124,28 +1124,6 @@
         </div>
     </div>
 
-    <div class="audio-control" id="audio-btn">
-        <div class="audio-icon">
-            <svg class="mute-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <line x1="23" y1="9" x2="17" y2="15"></line>
-                <line x1="17" y1="9" x2="23" y2="15"></line>
-            </svg>
-            <svg class="sound-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            </svg>
-        </div>
-        <div class="audio-text">AUDIO: OFFLINE</div>
-        
-        <div class="visualizer">
-            <span></span><span></span><span></span><span></span>
-        </div>
-    </div>
-
-    <audio id="bg-music" loop autoplay>
-        <source src="assets/audio/melody.mp3" type="audio/mpeg">
-    </audio>
 
     <script>
         // === MODAL LOGIC ===
@@ -1219,78 +1197,6 @@
             }
         });
 
-       // === SMART AUDIO LOGIC (Persist & Autoplay) ===
-        const audioBtn = document.getElementById('audio-btn');
-        const audioFile = document.getElementById('bg-music');
-        const audioText = audioBtn.querySelector('.audio-text');
-        const muteIcon = audioBtn.querySelector('.mute-svg');
-        const soundIcon = audioBtn.querySelector('.sound-svg');
-
-        // 1. Set Volume
-        audioFile.volume = 0.3; 
-
-        // 2. Restore playback position (Memory)
-        // This makes the music resume exactly where it stopped on refresh
-        const savedTime = localStorage.getItem('poetryMusicTime');
-        if (savedTime) {
-            audioFile.currentTime = parseFloat(savedTime);
-        }
-
-        // 3. Save playback position every second
-        setInterval(() => {
-            if (!audioFile.paused) {
-                localStorage.setItem('poetryMusicTime', audioFile.currentTime);
-            }
-        }, 1000);
-
-        // 4. Function to update UI to "Online"
-        function setAudioOnline() {
-            audioBtn.classList.add('audio-active');
-            audioText.innerText = "AUDIO: ONLINE";
-            muteIcon.style.display = 'none';
-            soundIcon.style.display = 'block';
-        }
-
-        // 5. Function to update UI to "Offline"
-        function setAudioOffline() {
-            audioBtn.classList.remove('audio-active');
-            audioText.innerText = "AUDIO: OFFLINE";
-            muteIcon.style.display = 'block';
-            soundIcon.style.display = 'none';
-        }
-
-        // 6. Attempt Autoplay on Load
-        var playPromise = audioFile.play();
-
-        if (playPromise !== undefined) {
-            playPromise.then(_ => {
-                // Autoplay worked!
-                setAudioOnline();
-            })
-            .catch(error => {
-                // Autoplay was blocked by browser. 
-                // SOLUTION: Wait for the user's first click anywhere to start it.
-                console.log("Autoplay prevented. Waiting for interaction.");
-                document.body.addEventListener('click', () => {
-                    audioFile.play();
-                    setAudioOnline();
-                }, { once: true }); // 'once: true' means this listener runs only 1 time
-            });
-        }
-
-        // 7. Manual Button Click Handler
-        audioBtn.addEventListener('click', (e) => {
-            // Stop the body click listener from firing if we click the button directly
-            e.stopPropagation(); 
-
-            if (audioFile.paused) {
-                audioFile.play();
-                setAudioOnline();
-            } else {
-                audioFile.pause();
-                setAudioOffline();
-            }
-        });
     </script>
 </body>
 </html>

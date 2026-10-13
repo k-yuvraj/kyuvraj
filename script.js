@@ -36,38 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ... existing loader code ...
 
-    /* === AUDIO CONTROLLER LOGIC === */
-    const audioBtn = document.getElementById('audio-btn');
-    const audioFile = document.getElementById('bg-music');
-    const audioText = audioBtn.querySelector('.audio-text');
-    const muteIcon = audioBtn.querySelector('.mute-svg');
-    const soundIcon = audioBtn.querySelector('.sound-svg');
-
-    // Set low volume for background ambiance
-    audioFile.volume = 0.2; 
-
-    audioBtn.addEventListener('click', () => {
-        if (audioFile.paused) {
-            // PLAY MODE
-            audioFile.play();
-            audioBtn.classList.add('audio-active');
-            audioText.innerText = "AUDIO: ONLINE";
-            
-            // Swap Icons
-            muteIcon.style.display = 'none';
-            soundIcon.style.display = 'block';
-        } else {
-            // PAUSE MODE
-            audioFile.pause();
-            audioBtn.classList.remove('audio-active');
-            audioText.innerText = "AUDIO: OFFLINE";
-            
-            // Swap Icons
-            muteIcon.style.display = 'block';
-            soundIcon.style.display = 'none';
-        }
-    });
-
     const menu = document.querySelector('#mobile-menu');
 const menuLinks = document.querySelector('.nav-links');
 
